@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: #0a0a1f;
+            color: #00f7ff;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 247, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 247, 255, 0.05) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .glitch {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 
+                0.05em 0 0 rgba(255, 0, 0, 0.75),
+                -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            animation: glitch 725ms infinite;
+            color: #00f7ff;
+            margin-bottom: 20px;
+        }
+        
+        .glitch span {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .glitch span:first-child {
+            animation: glitch 500ms infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+            transform: translate(-0.025em, -0.0125em);
+            opacity: 0.8;
+        }
+        
+        .glitch span:last-child {
+            animation: glitch 375ms infinite;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+            transform: translate(0.0125em, 0.025em);
+            opacity: 0.8;
+        }
+        
+        @keyframes glitch {
+            0% {
+                text-shadow: 
+                    0.05em 0 0 rgba(255, 0, 0, 0.75),
+                    -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            14% {
+                text-shadow: 
+                    0.05em 0 0 rgba(255, 0, 0, 0.75),
+                    -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            15% {
+                text-shadow: 
+                    -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            49% {
+                text-shadow: 
+                    -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                    0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            50% {
+                text-shadow: 
+                    0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                    0.05em 0 0 rgba(0, 255, 0, 0.75),
+                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            99% {
+                text-shadow: 
+                    0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                    0.05em 0 0 rgba(0, 255, 0, 0.75),
+                    0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            100% {
+                text-shadow: 
+                    -0.025em 0 0 rgba(255, 0, 0, 0.75),
+                    -0.025em -0.025em 0 rgba(0, 255, 0, 0.75),
+                    -0.025em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+        }
+        
+        .box {
+            background-color: rgba(0, 10, 20, 0.7);
+            border: 2px solid #00f7ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .box:hover {
+            box-shadow: 0 0 25px rgba(0, 247, 255, 0.8);
+            transform: translateY(-5px);
+        }
+        
+        .box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00f7ff, #0a0a1f, #00f7ff, #0a0a1f);
+            z-index: -1;
+            border-radius: 12px;
+            animation: borderGlow 3s linear infinite;
+        }
+        
+        @keyframes borderGlow {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+        
+        .box-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #00f7ff;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.7);
+            border-bottom: 1px solid #00f7ff;
+            padding-bottom: 10px;
+        }
+        
+        .box-content {
+            font-size: 1.1rem;
+        }
+        
+        .box-content p {
+            margin-bottom: 10px;
+        }
+        
+        .box-content a {
+            color: #00f7ff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .box-content a:hover {
+            text-shadow: 0 0 10px rgba(0, 247, 255, 1);
+            transform: translateX(5px);
+        }
+        
+        .select-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        select {
+            background-color: rgba(0, 10, 20, 0.9);
+            color: #00f7ff;
+            border: 1px solid #00f7ff;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+            cursor: pointer;
+        }
+        
+        select:focus {
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.7);
+        }
+        
+        .buy-button {
+            background-color: transparent;
+            color: #00f7ff;
+            border: 2px solid #00f7ff;
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+            margin-top: 10px;
+        }
+        
+        .buy-button:hover {
+            background-color: rgba(0, 247, 255, 0.1);
+            box-shadow: 0 0 25px rgba(0, 247, 255, 0.8);
+            transform: scale(1.05);
+        }
+        
+        .buy-button:active {
+            transform: scale(0.95);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid #00f7ff;
+            color: #00f7ff;
+            font-size: 1rem;
+            text-shadow: 0 0 5px rgba(0, 247, 255, 0.5);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .glitch {
+                font-size: 2.5rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="glitch">
+                <span aria-hidden="true">Welcome to my website</span>
+                Welcome to my website
+                <span aria-hidden="true">Welcome to my website</span>
+            </h1>
+        </header>
+        
+        <div class="grid">
+            <div class="box">
+                <h2 class="box-title">Tentang Saya</h2>
+                <div class="box-content">
+                    <p>Nama Asli: Clone</p>
+                    <p>Nama Panjang: Muhammad Clone Putra</p>
+                    <p>Umur: 21</p>
+                    <p>Status: Belum Kawin</p>
+                    <p>Hobi: Main Game dan Ngoding</p>
+                    <p>Skill: Python, HTML, CSS, JavaScript, PHP, C++</p>
+                </div>
+            </div>
+            
+            <div class="box">
+                <h2 class="box-title">SOSMED SAYA</h2>
+                <div class="box-content">
+                    <a href="https://wa.me/6281227274189" target="_blank">Wa: wa.me/6281227274189</a>
+                    <a href="https://t.me/cloneganteng1" target="_blank">Tele: t.me/cloneganteng1</a>
+                    <a href="https://instagram.com/clonecrasher" target="_blank">Ig: clonecrasher</a>
+                    <a href="https://tiktok.com/@developer_ganteng" target="_blank">Tiktok: developer_ganteng</a>
+                </div>
+            </div>
+            
+            <div class="box">
+                <h2 class="box-title">Saya Menjual?</h2>
+                <div class="box-content">
+                    <p>Function</p>
+                    <p>Patnert Script</p>
+                    <p>Script Bug</p>
+                    <p>Script MD</p>
+                    <p>Murid Script Bug</p>
+                    <p>Jasa Pembuatan Website</p>
+                    <p>DLL</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="box">
+            <h2 class="box-title">List Harga Panel Murmer</h2>
+            <div class="box-content select-box">
+                <select id="panelSelect">
+                    <option value="" disabled selected>Pilih jenis panel</option>
+                    <option value="1gb">1GB = 1K</option>
+                    <option value="2gb">2GB = 2K</option>
+                    <option value="3gb">3GB = 3K</option>
+                    <option value="4gb">4GB = 4K</option>
+                    <option value="5gb">5GB = 5K</option>
+                    <option value="6gb">6GB = 6K</option>
+                    <option value="7gb">7GB = 7K</option>
+                    <option value="8gb">8GB = 8K</option>
+                    <option value="9gb">9GB = 9K</option>
+                    <option value="10gb">10GB = 10K</option>
+                    <option value="unlimited">Unlimited = 12K</option>
+                    <option value="admin">Admin Panel = 15K</option>
+                    <option value="reseller">Reseller Panel = 20K</option>
+                    <option value="patnert">Patnert Panel = 25K</option>
+                    <option value="owner">Owner Panel = 30K</option>
+                </select>
+                
+                <button class="buy-button" id="buyButton">Beli Sekarang</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>clone not developer</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('buyButton').addEventListener('click', function() {
+            const selectElement = document.getElementById('panelSelect');
+            const selectedValue = selectElement.value;
+            const selectedText = selectElement.options[selectElement.selectedIndex].text;
+            
+            if (!selectedValue) {
+                alert('Silakan pilih jenis panel terlebih dahulu!');
+                return;
+            }
+            
+         
+            const message = `bang mau beli ${selectedText} dong dengan ${selectedValue} panel`;
+            const phoneNumber = '628127274189';  
+            
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        });
+    </script>
+</body>
+  </html>
